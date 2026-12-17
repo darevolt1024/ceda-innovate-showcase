@@ -1,0 +1,12 @@
+-- CEDA Innovate: let signed-out visitors read public content.
+--
+-- The "read published" policies on faqs, cms_pages and challenges (and the app_settings
+-- read policy) call ceda.has_staff_role('admin'). 20261121000003_rls.sql revoked
+-- execute on every public function from anon, so for a signed-out visitor those
+-- policies raised "permission denied for function has_staff_role" and the public
+-- pages (landing, challenges, FAQ, support, /pages/*) showed nothing or a 404.
+--
+-- has_staff_role() is security definer and only answers "does the CURRENT user hold
+-- this staff role with MFA?". For anon there is no user, so it always returns false
+-- and reveals nothing. Granting execute is the smallest safe fix. Idempotent.
+grant execute on function ceda.has_staff_role(text) to anon;

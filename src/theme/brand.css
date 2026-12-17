@@ -1,0 +1,57 @@
+/* CEDA brand: the ONLY file with raw brand colour values.
+   Source: ceda.co.bw and the CEDA logo (checked 21 Nov 2026). CEDA orange #D94914 is darkened to
+   #C2410C on buttons so white text passes WCAG AA. Logo colours: red #B13116, orange #F67A2B, gold #FCB31F.
+   Status colours (positive/warn/negative) are separate so a rebrand cannot change their meaning. */
+:root {
+  --ground: #f7f7f6; --surface: #ffffff; --raised: #f2f1ef; --active: #e8e5e2;
+  --border: #e5e2df; --rule: #efedeb; --control: #857d78;
+  --text: #191818; --muted: #505d6f; --faint: #5b6677;
+  --primary: #c2410c; --primary-hover: #a8380e; --on-primary: #ffffff;
+  --ink: #191818; --on-ink: #ffffff;
+  --accent: #f67a2b; --accent-ink: #a8380e; --accent-tint: #fcebe1;
+  --info-tint: #eef1f5; --info-ink: #3b4757;
+  --brand-red: #b13116; --brand-orange: #f67a2b; --brand-gold: #fcb31f;
+  --bar: #d3cdc8;
+  --positive: #1f7a4c; --pos-bg: #dcf5e6; --pos-ink: #0b3a22;
+  --warn-bg: #fff4dc; --warn-ink: #7a4300; --warn-line: #f5d48a;
+  --negative: #b42318; --neg-bg: #fdeceb; --neg-ink: #7a1a14;
+  --logo-pad: transparent;
+  --shadow: 0 10px 30px rgba(25, 24, 24, 0.14);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #121010; --surface: #1a1716; --raised: #221e1c; --active: #2d2725;
+    --border: #2e2826; --rule: #241f1d; --control: #7d736e;
+    --text: #f3efec; --muted: #bcc3cd; --faint: #9ea7b2;
+    --primary: #f28b55; --primary-hover: #f6a274; --on-primary: #191818;
+    --ink: #0a0909; --on-ink: #f3efec;
+    --accent: #f28b55; --accent-ink: #ffb37a; --accent-tint: #2f1d14;
+    --info-tint: #1d2430; --info-ink: #bccadb;
+    --bar: #4b433f;
+    --positive: #5fcf94; --pos-bg: #12291d; --pos-ink: #7ddba9;
+    --warn-bg: #2b2111; --warn-ink: #f2c46d; --warn-line: #5a4520;
+    --negative: #f08a80; --neg-bg: #2c1716; --neg-ink: #f5a39b;
+    --logo-pad: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground: #121010; --surface: #1a1716; --raised: #221e1c; --active: #2d2725;
+  --border: #2e2826; --rule: #241f1d; --control: #7d736e;
+  --text: #f3efec; --muted: #bcc3cd; --faint: #9ea7b2;
+  --primary: #f28b55; --primary-hover: #f6a274; --on-primary: #191818;
+  --ink: #0a0909; --on-ink: #f3efec;
+  --accent: #f28b55; --accent-ink: #ffb37a; --accent-tint: #2f1d14;
+  --info-tint: #1d2430; --info-ink: #bccadb;
+  --bar: #4b433f;
+  --positive: #5fcf94; --pos-bg: #12291d; --pos-ink: #7ddba9;
+  --warn-bg: #2b2111; --warn-ink: #f2c46d; --warn-line: #5a4520;
+  --negative: #f08a80; --neg-bg: #2c1716; --neg-ink: #f5a39b;
+  --logo-pad: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}

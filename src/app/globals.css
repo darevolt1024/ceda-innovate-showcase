@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "../theme/brand.css";
+
+/* Semantic tokens -> Tailwind utilities (bg-surface, text-muted, border-border, ...).
+   All CEDA branding values live in src/theme/brand.css; change them there only. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-active: var(--active);
+  --color-border: var(--border);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-tint: var(--accent-tint);
+  --color-info-tint: var(--info-tint);
+  --color-info-ink: var(--info-ink);
+  --color-brand-red: var(--brand-red);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-gold: var(--brand-gold);
+  --color-bar: var(--bar);
+  --color-positive: var(--positive);
+  --color-pos-bg: var(--pos-bg);
+  --color-pos-ink: var(--pos-ink);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-line: var(--warn-line);
+  --color-negative: var(--negative);
+  --color-neg-bg: var(--neg-bg);
+  --color-neg-ink: var(--neg-ink);
+  --font-display: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-public-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  --radius-card: 6px;
+  --radius-ctl: 6px;
+  --radius-chip: 4px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1;
+    line-height: 1.55;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text); line-height: 1.2; text-wrap: balance; }
+  h1 { font-weight: 600; letter-spacing: -0.01em; }
+  h2, h3 { font-weight: 600; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+  ::selection { background: var(--accent-tint); color: var(--text); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  /* The only gradient allowed: CEDA's logo colours as a hard-stop band. */
+  .brand-band {
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand-red) 0 33.33%, var(--brand-orange) 33.33% 66.66%, var(--brand-gold) 66.66% 100%);
+  }
+  .container-page { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 16px; }
+  @media (min-width: 768px) { .container-page { padding-inline: 24px; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 44px; padding: 0 1.1rem; border-radius: var(--radius-ctl);
+    font-weight: 600; font-size: 0.95rem; transition: background-color 150ms, border-color 150ms, color 150ms;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--control); }
+  .btn-secondary:hover:not(:disabled) { background: var(--raised); }
+  .btn-ghost { background: transparent; color: var(--text); }
+  .btn-ghost:hover:not(:disabled) { background: var(--raised); }
+  .btn-danger { background: var(--negative); color: #fff; }
+  .btn-sm { min-height: 36px; padding: 0 0.8rem; font-size: 0.875rem; }
+  /* Phones: keep every tap target at least 44px tall. */
+  @media (max-width: 640px) { .btn-sm { min-height: 44px; } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
+
+  .field-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .field-help { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+  .field-error { font-size: 0.85rem; color: var(--negative); margin-top: 0.25rem; }
+  .input {
+    width: 100%; min-height: 44px; padding: 0.55rem 0.75rem; border-radius: var(--radius-ctl);
+    border: 1px solid var(--control); background: var(--surface); color: var(--text); font-size: 1rem;
+  }
+  textarea.input { min-height: 7rem; line-height: 1.5; }
+  .input:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: var(--primary); }
+  .input[aria-invalid="true"] { border-color: var(--negative); }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-chip); font-size: 0.8rem; font-weight: 600; line-height: 1.4;
+    background: var(--raised); color: var(--text); white-space: nowrap;
+  }
+  .chip-pos { background: var(--pos-bg); color: var(--pos-ink); }
+  .chip-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .chip-neg { background: var(--neg-bg); color: var(--neg-ink); }
+  .chip-info { background: var(--info-tint); color: var(--info-ink); }
+  .chip-accent { background: var(--accent-tint); color: var(--accent-ink); }
+
+  .mono { font-family: var(--font-mono); font-feature-settings: normal; letter-spacing: 0; }
+  .muted { color: var(--muted); }
+  .notice { border-left: 3px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-ink); padding: 0.75rem 1rem; border-radius: 0 var(--radius-ctl) var(--radius-ctl) 0; }
+  .notice-info { border-left-color: var(--control); background: var(--info-tint); color: var(--info-ink); }
+  .notice-neg { border-left-color: var(--negative); background: var(--neg-bg); color: var(--neg-ink); }
+  .notice-pos { border-left-color: var(--positive); background: var(--pos-bg); color: var(--pos-ink); }
+
+  .table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+  .table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 0.8rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+  .table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+}

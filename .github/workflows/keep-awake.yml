@@ -1,0 +1,24 @@
+# Keeps the free Supabase project from pausing (it pauses after ~7 days with no database activity).
+# Backup to the daily Vercel cron on /api/health: pings every 4 hours from GitHub's servers.
+# Temporary: stops doing anything after Wednesday 9 December 2026. Delete this file after that.
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping /api/health (runs a database query)
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20261209 ]; then echo "Past 9 Dec 2026: nothing to do."; exit 0; fi
+          for i in 1 2 3; do
+            body=$(curl -s -m 30 -w ' HTTP %{http_code}' https://ceda-innovate.vercel.app/api/health) && echo "$body"
+            case "$body" in *'"status":"ok"'*) exit 0;; esac
+            sleep 20
+          done
+          echo "Database did not answer ok after 3 tries"; exit 1
